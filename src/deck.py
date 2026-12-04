@@ -533,6 +533,9 @@ def build(cfg: dict[str, Any]) -> Path:
     prs = Presentation()
     prs.slide_width, prs.slide_height = W, H
     prs.core_properties.title = f"Which accident blackspots should {sn} fix first?"
+    author = cfg.get("project", {}).get("author", "")
+    if author:
+        prs.core_properties.author = author
 
     # 1 ── Title (dark, hero map) ────────────────────────────────────────────────────────────────────────────
     s = prs.slides.add_slide(prs.slide_layouts[6])
@@ -544,6 +547,9 @@ def build(cfg: dict[str, Any]) -> Path:
     tested = f"{later[0]}–{later[-1]}" if later else "later years"
     _text(s, f"An Empirical Bayes ranking of {fmt(n_sites)} road sites, built on {fy0}–{fy1} accidents and "
              f"tested on what happened in {tested}.", MX, 3.15, 6.2, 0.9, 17, ON_DARK2, line=1.1)
+    if author:
+        _box(s, MX, 4.45, 0.5, 0.05, AMBER)
+        _text(s, author, MX, 4.65, 6.2, 0.45, 20, ON_DARK, True, name="Author")
     _text(s, [[(f"Each dot is a {fit_lbl} accident; ", {}), ("amber", {"color": AMBER, "bold": True}),
                (f" = the {top_n} sites to fix first.", {})]], MX, 6.55, 6.5, 0.3, 12, ON_DARK2)
     _text(s, f"US Accidents (Kaggle)  ·  {sn}", MX, 6.9, 6.5, 0.3, 12, ON_DARK2)
@@ -899,11 +905,9 @@ def build(cfg: dict[str, Any]) -> Path:
     items = [("Results dashboard", "outputs/index.html: validation, interactive top-50 map and list, site sheets"),
              ("No leakage", f"{v_lbl} rows never reach sites, model, EB or ranking; enforced by tests"),
              ("Honest by design", "Config frozen before validation; post-hoc analyses labelled as such"),
-             ("AI tools used", "Claude Code (Claude Opus 5.5) as a coding assistant for specs, code, tests, docs and this "
-              "deck, following my phase-by-phase plan; I set the rules, chose the state, and ran and checked the pipeline"),
              ("Assumptions and sources", "docs/ASSUMPTIONS.md (A01–A31), docs/SOURCES.md")]
     for i, (head, body) in enumerate(items):
-        y = 3.85 + i * 0.6 + (0.1 if i == 4 else 0)
+        y = 3.95 + i * 0.7
         _text(s, head, MX, y, 3.0, 0.5, 14, AMBER, True)
         _text(s, body, MX + 3.1, y, 9.0, 0.55, 14, ON_DARK2, line=1.0)
 

@@ -56,7 +56,7 @@ byte-identical `eb_ranking.csv` and `validation.csv`. `python -m pytest`: **27 p
 | R8.2 AC1–AC2 | PASS | README: 3 commands; all sections present, including "AI tools used" |
 | R8.3 AC1–AC2 | PASS | `run_all.py`; `test_smoke.py` ≈ 16 s on a synthetic CSV |
 | R8.4 AC1–AC2 | PASS | 15 slides; `test_deck_matches_tables` |
-| R8.5 AC1 | PASS | README "AI tools used" section (also deck slide 15); `docs/SOURCES.md`, `docs/ASSUMPTIONS.md` complete |
+| R8.5 AC1 | PASS | README "AI tools used" section; `docs/SOURCES.md`, `docs/ASSUMPTIONS.md` complete |
 | R9.1 AC1–AC3 | PASS | `test_leakage.py` (5 tests); `config.yaml` not edited after the first validation run |
 | R9.2 AC1 | PASS | all parameters and the seed in `config.yaml` |
 | R9.3 AC1 | PASS | `test_traceability.py` |

@@ -100,7 +100,7 @@ date, the rule changed and the reason. Silent changes are not allowed.
 
 7.1 The README section "AI tools used" states which AI tools were used and where (as the brief asks).
 
-7.2 The deck appendix repeats the same disclosure.
+7.2 The README is the single place for this disclosure.
 
 7.3 The author must be able to explain every line submitted. Anything that cannot be explained is
     rewritten or removed.
@@ -158,3 +158,4 @@ date, the rule changed and the reason. Silent changes are not allowed.
 | 2026-12-03 | 8.2 | `kaggle` CLI added for the download step only; `scipy`/`pyproj` used directly (dependencies of statsmodels/geopandas); geopandas/shapely allowed but unused | Download needs the CLI; projection is simpler with pyproj. |
 | 2026-12-03 | 4 | Clarified: R4.8 post-hoc analyses may read validation data inside `validate.py` only and never change the frozen ranking | Needed to explain an unexpected validation result honestly. |
 | 2026-12-04 | 7 | Per-file AI log replaced by an "AI tools used" disclosure in the README and deck | The brief asks only which AI tools were used and where. |
+| 2026-12-05 | 7.2 | Disclosure kept in the README only, removed from the deck appendix | One place to keep it current. |

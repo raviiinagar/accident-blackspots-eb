@@ -4,6 +4,7 @@
 
 project:
   name: accident-blackspots-va
+  author: Ravi Shankar Nagar          # shown on the title slide
   random_seed: 42                      # R9.2
 
 state: VA                              # A01: change this one code to rerun for another state (A31)
