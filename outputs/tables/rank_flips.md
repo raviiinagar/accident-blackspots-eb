@@ -1,0 +1,9 @@
+# Why raw-count rank and EB rank differ (5 largest flips)
+
+- **Route 199** (York, INT-03817): raw rank 143, EB rank 98 — fewer accidents (N = 56) but a arterial intersection is expected to have only 3.9; at 14.4× its expectation with weight w = 0.15 on the prediction, the EB estimate stays well above μ, so the excess is large.
+- **Henry Shirley Memorial Hwy S** (Alexandria, SEG-04580): raw rank 77, EB rank 97 — many accidents (N = 87) but similar freeway segments are expected to have 26.1, so the site is only 3.3× its expectation; EB keeps most of the count but little of it is *excess* — likely busy rather than badly designed.
+- **I-95 S** (Chesterfield, SEG-07423): raw rank 119, EB rank 100 — fewer accidents (N = 64) but a freeway segment is expected to have only 7.4; at 8.6× its expectation with weight w = 0.07 on the prediction, the EB estimate stays well above μ, so the excess is large.
+- **I-64 E** (York, SEG-05748): raw rank 86, EB rank 69 — fewer accidents (N = 78) but a freeway segment is expected to have only 6.9; at 11.4× its expectation with weight w = 0.07 on the prediction, the EB estimate stays well above μ, so the excess is large.
+- **I-395 S** (Arlington, SEG-05242): raw rank 74, EB rank 90 — many accidents (N = 88) but similar freeway segments are expected to have 24.0, so the site is only 3.7× its expectation; EB keeps most of the count but little of it is *excess* — likely busy rather than badly designed.
+
+Regression to the mean: a raw count mixes long-run risk with luck. EB pulls each count toward what similar sites record, by an amount set by α and μ, so lucky-bad sites drop and consistently-above-expectation sites rise.

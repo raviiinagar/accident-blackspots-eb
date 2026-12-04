@@ -1,0 +1,32 @@
+# Data is never committed (constitution Art. 2.4); keep the folder skeleton only.
+data/**
+!data/**/
+!data/**/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+
+# Kaggle credentials / downloads
+kaggle.json
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Personal AI working log (kept locally, not submitted)
+docs/AI_USAGE.md
+
+# Not part of the submission
+AI ML Case Study Assignment.pdf
+SDD_PROMPTS.md

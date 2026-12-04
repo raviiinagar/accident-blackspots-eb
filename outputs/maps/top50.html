@@ -1,0 +1,3205 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_c1be3e1e11be6a139f1a722a0340e4c1 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_c1be3e1e11be6a139f1a722a0340e4c1" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_c1be3e1e11be6a139f1a722a0340e4c1 = L.map(
+                "map_c1be3e1e11be6a139f1a722a0340e4c1",
+                {
+                    center: [38.33830855460277, -77.11975776104546],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 7,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_1eefd20e729de7a1749884e4203e5004 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Esri, HERE, Garmin, USGS, NGA, EPA, USDA, NPS",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_1eefd20e729de7a1749884e4203e5004.addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var circle_marker_894784fb2cc483b52301126695929b86 = L.circleMarker(
+                [38.705726864225355, -77.22374319667175],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.633267366852365, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_7eef5dbd519746c576060c8ca2589d18 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_15ba722a0160bc3ca5e51f9656bc129f = $(`<div id="html_15ba722a0160bc3ca5e51f9656bc129f" style="width: 100.0%; height: 100.0%;"><b>#1 I-95 S</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 403 (severe 1)<br>Expected for similar sites: 24.7<br>EB estimate: 395.1<br>Weighted excess: 371.2<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_7eef5dbd519746c576060c8ca2589d18.setContent(html_15ba722a0160bc3ca5e51f9656bc129f);
+            
+        
+
+        circle_marker_894784fb2cc483b52301126695929b86.bindPopup(popup_7eef5dbd519746c576060c8ca2589d18)
+        ;
+
+        
+    
+    
+            circle_marker_894784fb2cc483b52301126695929b86.bindTooltip(
+                `<div>
+                     #1 I-95 S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d98a5761a88722000cdecb661eeea68a = L.marker(
+                [38.705726864225355, -77.22374319667175],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_0bd20abd9726d6b9b270f9088d9e787b = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e1\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_d98a5761a88722000cdecb661eeea68a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d98a5761a88722000cdecb661eeea68a.setIcon(div_icon_0bd20abd9726d6b9b270f9088d9e787b);
+            
+    
+            var circle_marker_09d29681d63922a37564523d5ed4eb58 = L.circleMarker(
+                [38.81109833679685, -77.21780550725003],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.164474038054719, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_d65080a1f2877f4f8e66271966337f09 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9e23da9cdbc574b65bf6dc9086d75333 = $(`<div id="html_9e23da9cdbc574b65bf6dc9086d75333" style="width: 100.0%; height: 100.0%;"><b>#2 Capital Beltway S</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 367 (severe 1)<br>Expected for similar sites: 24.7<br>EB estimate: 359.9<br>Weighted excess: 336.0<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_d65080a1f2877f4f8e66271966337f09.setContent(html_9e23da9cdbc574b65bf6dc9086d75333);
+            
+        
+
+        circle_marker_09d29681d63922a37564523d5ed4eb58.bindPopup(popup_d65080a1f2877f4f8e66271966337f09)
+        ;
+
+        
+    
+    
+            circle_marker_09d29681d63922a37564523d5ed4eb58.bindTooltip(
+                `<div>
+                     #2 Capital Beltway S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_65fc855fdb9a3b822e9f68d439c590c1 = L.marker(
+                [38.81109833679685, -77.21780550725003],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_c695e325004672ed4052be7d1326611e = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e2\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_65fc855fdb9a3b822e9f68d439c590c1.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_65fc855fdb9a3b822e9f68d439c590c1.setIcon(div_icon_c695e325004672ed4052be7d1326611e);
+            
+    
+            var circle_marker_9f7ee87b4165729fe2758c4e1b686830 = L.circleMarker(
+                [38.86880883567576, -77.3085330796039],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.879608064487956, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_8dba90643950789bafe71d46a1240ce3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2be0551b4ea3aadb334471708d871544 = $(`<div id="html_2be0551b4ea3aadb334471708d871544" style="width: 100.0%; height: 100.0%;"><b>#3 I-66 E</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 359 (severe 0)<br>Expected for similar sites: 38.9<br>EB estimate: 354.7<br>Weighted excess: 315.4<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_8dba90643950789bafe71d46a1240ce3.setContent(html_2be0551b4ea3aadb334471708d871544);
+            
+        
+
+        circle_marker_9f7ee87b4165729fe2758c4e1b686830.bindPopup(popup_8dba90643950789bafe71d46a1240ce3)
+        ;
+
+        
+    
+    
+            circle_marker_9f7ee87b4165729fe2758c4e1b686830.bindTooltip(
+                `<div>
+                     #3 I-66 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0cfe1cd7d14a26f1bf78fe9f6d06fb17 = L.marker(
+                [38.86880883567576, -77.3085330796039],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_b1d4f8f94d0f0240f576267a09e62824 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e3\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_0cfe1cd7d14a26f1bf78fe9f6d06fb17.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0cfe1cd7d14a26f1bf78fe9f6d06fb17.setIcon(div_icon_b1d4f8f94d0f0240f576267a09e62824);
+            
+    
+            var circle_marker_e49ee2cb4c9bab13c575e8a440981e12 = L.circleMarker(
+                [38.88603743094391, -77.22170530672449],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.449274072057497, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_52d4cd8c4831e8b3a18f5e228b014af9 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_22a5debc7923c596b4871b44de8f6781 = $(`<div id="html_22a5debc7923c596b4871b44de8f6781" style="width: 100.0%; height: 100.0%;"><b>#4 Capital Beltway S</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 313 (severe 3)<br>Expected for similar sites: 24.7<br>EB estimate: 307.0<br>Weighted excess: 285.6<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_52d4cd8c4831e8b3a18f5e228b014af9.setContent(html_22a5debc7923c596b4871b44de8f6781);
+            
+        
+
+        circle_marker_e49ee2cb4c9bab13c575e8a440981e12.bindPopup(popup_52d4cd8c4831e8b3a18f5e228b014af9)
+        ;
+
+        
+    
+    
+            circle_marker_e49ee2cb4c9bab13c575e8a440981e12.bindTooltip(
+                `<div>
+                     #4 Capital Beltway S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e147bbb9e32b3c384bba83da8c5423ee = L.marker(
+                [38.88603743094391, -77.22170530672449],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_5062e5a7ec7c1eba9967e9e9ef16bd0b = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e4\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_e147bbb9e32b3c384bba83da8c5423ee.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e147bbb9e32b3c384bba83da8c5423ee.setIcon(div_icon_5062e5a7ec7c1eba9967e9e9ef16bd0b);
+            
+    
+            var circle_marker_f889138fcbdc15a7cc252233ad1c1831 = L.circleMarker(
+                [38.8545788322263, -77.38854379251582],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.376533169077055, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_0c90f0fd46258dd545d3bacee3fc1d51 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a561c235e1e23a80b7ec5a6d81d74d1c = $(`<div id="html_a561c235e1e23a80b7ec5a6d81d74d1c" style="width: 100.0%; height: 100.0%;"><b>#5 I-66 W</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 308 (severe 3)<br>Expected for similar sites: 24.7<br>EB estimate: 302.1<br>Weighted excess: 280.7<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_0c90f0fd46258dd545d3bacee3fc1d51.setContent(html_a561c235e1e23a80b7ec5a6d81d74d1c);
+            
+        
+
+        circle_marker_f889138fcbdc15a7cc252233ad1c1831.bindPopup(popup_0c90f0fd46258dd545d3bacee3fc1d51)
+        ;
+
+        
+    
+    
+            circle_marker_f889138fcbdc15a7cc252233ad1c1831.bindTooltip(
+                `<div>
+                     #5 I-66 W
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e96434a958a42230222fa2870f85be40 = L.marker(
+                [38.8545788322263, -77.38854379251582],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_fe97b08e35870c0880d7f1f6282a8df4 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e5\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_e96434a958a42230222fa2870f85be40.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e96434a958a42230222fa2870f85be40.setIcon(div_icon_fe97b08e35870c0880d7f1f6282a8df4);
+            
+    
+            var circle_marker_16bf07ce47c860398d4652ff1fd4b6d4 = L.circleMarker(
+                [38.80138506437785, -77.5204576854437],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.359407054555364, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_2dcfe8c0ce17cabc91e492be128e7494 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0d0d722b3b67fee6ff1549d51c4d9ca3 = $(`<div id="html_0d0d722b3b67fee6ff1549d51c4d9ca3" style="width: 100.0%; height: 100.0%;"><b>#6 I-66 E</b><br>Prince William — segment, freeway<br>Accidents 2016–19: 301 (severe 4)<br>Expected for similar sites: 17.9<br>EB estimate: 292.9<br>Weighted excess: 279.5<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_2dcfe8c0ce17cabc91e492be128e7494.setContent(html_0d0d722b3b67fee6ff1549d51c4d9ca3);
+            
+        
+
+        circle_marker_16bf07ce47c860398d4652ff1fd4b6d4.bindPopup(popup_2dcfe8c0ce17cabc91e492be128e7494)
+        ;
+
+        
+    
+    
+            circle_marker_16bf07ce47c860398d4652ff1fd4b6d4.bindTooltip(
+                `<div>
+                     #6 I-66 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_725d7a0c2549b91d01e3547881d471bf = L.marker(
+                [38.80138506437785, -77.5204576854437],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_b95f2170eb356c11fd02227c2f85766a = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e6\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_725d7a0c2549b91d01e3547881d471bf.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_725d7a0c2549b91d01e3547881d471bf.setIcon(div_icon_b95f2170eb356c11fd02227c2f85766a);
+            
+    
+            var circle_marker_dc1b15c7de5fd18254691e4871401fcf = L.circleMarker(
+                [38.87748700107439, -77.27375724913851],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.615755447383226, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_d7352f095f5e0ad9f7d25ef26b672a5c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c55e545d7f15b1d638b436a4e3230e21 = $(`<div id="html_c55e545d7f15b1d638b436a4e3230e21" style="width: 100.0%; height: 100.0%;"><b>#7 I-66 W</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 278 (severe 0)<br>Expected for similar sites: 42.8<br>EB estimate: 275.1<br>Weighted excess: 232.0<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_d7352f095f5e0ad9f7d25ef26b672a5c.setContent(html_c55e545d7f15b1d638b436a4e3230e21);
+            
+        
+
+        circle_marker_dc1b15c7de5fd18254691e4871401fcf.bindPopup(popup_d7352f095f5e0ad9f7d25ef26b672a5c)
+        ;
+
+        
+    
+    
+            circle_marker_dc1b15c7de5fd18254691e4871401fcf.bindTooltip(
+                `<div>
+                     #7 I-66 W
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4fb866bd02dc659cacbd45f38ce709ba = L.marker(
+                [38.87748700107439, -77.27375724913851],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_e8477d33a25d3e10a5df257beaee95dd = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e7\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_4fb866bd02dc659cacbd45f38ce709ba.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4fb866bd02dc659cacbd45f38ce709ba.setIcon(div_icon_e8477d33a25d3e10a5df257beaee95dd);
+            
+    
+            var circle_marker_0b8d7551c4df5474816c2754fae595b2 = L.circleMarker(
+                [38.65650061188879, -77.27948157030788],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.593996842240484, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_b1e230135473e627955c00bfc2a828e3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_af9438bda6f1872baf46d108806a0d59 = $(`<div id="html_af9438bda6f1872baf46d108806a0d59" style="width: 100.0%; height: 100.0%;"><b>#8 I-95 N</b><br>Prince William — segment, freeway<br>Accidents 2016–19: 252 (severe 3)<br>Expected for similar sites: 17.9<br>EB estimate: 245.3<br>Weighted excess: 230.7<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_b1e230135473e627955c00bfc2a828e3.setContent(html_af9438bda6f1872baf46d108806a0d59);
+            
+        
+
+        circle_marker_0b8d7551c4df5474816c2754fae595b2.bindPopup(popup_b1e230135473e627955c00bfc2a828e3)
+        ;
+
+        
+    
+    
+            circle_marker_0b8d7551c4df5474816c2754fae595b2.bindTooltip(
+                `<div>
+                     #8 I-95 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_22f31203d79edb7166f91a088677dd50 = L.marker(
+                [38.65650061188879, -77.27948157030788],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_6dc28b1851ce9f014da28e68b3b99e28 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e8\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_22f31203d79edb7166f91a088677dd50.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_22f31203d79edb7166f91a088677dd50.setIcon(div_icon_6dc28b1851ce9f014da28e68b3b99e28);
+            
+    
+            var circle_marker_b33293f0e8b4c516f847c7d568f4fe1f = L.circleMarker(
+                [36.96663387517316, -76.29466214384229],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.416499792687507, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_e0ccd2f6c06d5bd78bc992c124eea72a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_f1420b0aef5c8c00532711ee00333fcf = $(`<div id="html_f1420b0aef5c8c00532711ee00333fcf" style="width: 100.0%; height: 100.0%;"><b>#9 I-64 E</b><br>Norfolk — segment, freeway<br>Accidents 2016–19: 220 (severe 18)<br>Expected for similar sites: 14.8<br>EB estimate: 213.0<br>Weighted excess: 220.0<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_e0ccd2f6c06d5bd78bc992c124eea72a.setContent(html_f1420b0aef5c8c00532711ee00333fcf);
+            
+        
+
+        circle_marker_b33293f0e8b4c516f847c7d568f4fe1f.bindPopup(popup_e0ccd2f6c06d5bd78bc992c124eea72a)
+        ;
+
+        
+    
+    
+            circle_marker_b33293f0e8b4c516f847c7d568f4fe1f.bindTooltip(
+                `<div>
+                     #9 I-64 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4d1cefdf0ea25358b2840e0e23d8fe19 = L.marker(
+                [36.96663387517316, -76.29466214384229],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_60cfaf4e4b7360172b24f171224a51d4 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e9\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_4d1cefdf0ea25358b2840e0e23d8fe19.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4d1cefdf0ea25358b2840e0e23d8fe19.setIcon(div_icon_60cfaf4e4b7360172b24f171224a51d4);
+            
+    
+            var circle_marker_43e28b8e0af449ce593a6f3984ac4cf8 = L.circleMarker(
+                [36.96697650733989, -76.29366363909874],
+                {"bubblingMouseEvents": true, "color": "#d1495b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d1495b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.286348010733839, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_0b972927aaeef3a6dd4829c4b076d5da = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_8fa087b579afb11576bcefb25ef3e81b = $(`<div id="html_8fa087b579afb11576bcefb25ef3e81b" style="width: 100.0%; height: 100.0%;"><b>#10 US-60 W</b><br>Norfolk — intersection, arterial<br>Accidents 2016–19: 205 (severe 21)<br>Expected for similar sites: 8.6<br>EB estimate: 190.7<br>Weighted excess: 212.4<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_0b972927aaeef3a6dd4829c4b076d5da.setContent(html_8fa087b579afb11576bcefb25ef3e81b);
+            
+        
+
+        circle_marker_43e28b8e0af449ce593a6f3984ac4cf8.bindPopup(popup_0b972927aaeef3a6dd4829c4b076d5da)
+        ;
+
+        
+    
+    
+            circle_marker_43e28b8e0af449ce593a6f3984ac4cf8.bindTooltip(
+                `<div>
+                     #10 US-60 W
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_26eb8c29a88534f1acd76d7f62aae070 = L.marker(
+                [36.96697650733989, -76.29366363909874],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_61472f6efcce6e9eb08316e7d72ca3de = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e10\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_26eb8c29a88534f1acd76d7f62aae070.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_26eb8c29a88534f1acd76d7f62aae070.setIcon(div_icon_61472f6efcce6e9eb08316e7d72ca3de);
+            
+    
+            var circle_marker_86c3fcf9f0bf90d5d483edd7afa2822d = L.circleMarker(
+                [38.84666380524477, -77.43221790481313],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.186116220400748, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_7cb41e4efc4905a8d766fc68fb9daf30 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e2fe3818437d7059ba75f71aaa83f79e = $(`<div id="html_e2fe3818437d7059ba75f71aaa83f79e" style="width: 100.0%; height: 100.0%;"><b>#11 Sully Rd</b><br>Fairfax County — segment, local<br>Accidents 2016–19: 231 (severe 0)<br>Expected for similar sites: 5.9<br>EB estimate: 212.6<br>Weighted excess: 206.6<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_7cb41e4efc4905a8d766fc68fb9daf30.setContent(html_e2fe3818437d7059ba75f71aaa83f79e);
+            
+        
+
+        circle_marker_86c3fcf9f0bf90d5d483edd7afa2822d.bindPopup(popup_7cb41e4efc4905a8d766fc68fb9daf30)
+        ;
+
+        
+    
+    
+            circle_marker_86c3fcf9f0bf90d5d483edd7afa2822d.bindTooltip(
+                `<div>
+                     #11 Sully Rd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4b1950206c5ecf4b84df390b3c6da5a5 = L.marker(
+                [38.84666380524477, -77.43221790481313],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_4e6617f0a64a3c4bedd2b532fdf12c6f = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e11\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_4b1950206c5ecf4b84df390b3c6da5a5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4b1950206c5ecf4b84df390b3c6da5a5.setIcon(div_icon_4e6617f0a64a3c4bedd2b532fdf12c6f);
+            
+    
+            var circle_marker_5ebccd05d2397947278592ab133abf35 = L.circleMarker(
+                [38.910044148386916, -77.2175723219599],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.003504631713957, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_93aa5747ba0cb13b1dbeafb9a29075d1 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_77df0d31d9cbe6af6a3cba7dfc70543d = $(`<div id="html_77df0d31d9cbe6af6a3cba7dfc70543d" style="width: 100.0%; height: 100.0%;"><b>#12 Capital Beltway N</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 223 (severe 2)<br>Expected for similar sites: 24.7<br>EB estimate: 218.9<br>Weighted excess: 196.2<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_93aa5747ba0cb13b1dbeafb9a29075d1.setContent(html_77df0d31d9cbe6af6a3cba7dfc70543d);
+            
+        
+
+        circle_marker_5ebccd05d2397947278592ab133abf35.bindPopup(popup_93aa5747ba0cb13b1dbeafb9a29075d1)
+        ;
+
+        
+    
+    
+            circle_marker_5ebccd05d2397947278592ab133abf35.bindTooltip(
+                `<div>
+                     #12 Capital Beltway N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_64ca302dc4d91b657530c11ce808eb43 = L.marker(
+                [38.910044148386916, -77.2175723219599],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_e2a61db396fbb2b6aaf2c1a78a3d6652 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e12\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_64ca302dc4d91b657530c11ce808eb43.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_64ca302dc4d91b657530c11ce808eb43.setIcon(div_icon_e2a61db396fbb2b6aaf2c1a78a3d6652);
+            
+    
+            var circle_marker_5d0a187dba54caffda62ddb0d54c2117 = L.circleMarker(
+                [38.79618108616713, -77.13620939722087],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.95902619087248, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_f0932c618a2d9a1b05f0f363db5c2e42 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d2ed63d1fde422c531ceee3d37c07eed = $(`<div id="html_d2ed63d1fde422c531ceee3d37c07eed" style="width: 100.0%; height: 100.0%;"><b>#13 Capital Beltway E</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 223 (severe 0)<br>Expected for similar sites: 24.7<br>EB estimate: 218.9<br>Weighted excess: 193.7<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_f0932c618a2d9a1b05f0f363db5c2e42.setContent(html_d2ed63d1fde422c531ceee3d37c07eed);
+            
+        
+
+        circle_marker_5d0a187dba54caffda62ddb0d54c2117.bindPopup(popup_f0932c618a2d9a1b05f0f363db5c2e42)
+        ;
+
+        
+    
+    
+            circle_marker_5d0a187dba54caffda62ddb0d54c2117.bindTooltip(
+                `<div>
+                     #13 Capital Beltway E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4725c96f0e9c4733c8c2ea4d435685e7 = L.marker(
+                [38.79618108616713, -77.13620939722087],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_dd41d5ae2349746468837a0eb856ff1e = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e13\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_4725c96f0e9c4733c8c2ea4d435685e7.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4725c96f0e9c4733c8c2ea4d435685e7.setIcon(div_icon_dd41d5ae2349746468837a0eb856ff1e);
+            
+    
+            var circle_marker_9f23c1d64250d9339403a16cd6d3b238 = L.circleMarker(
+                [38.84651656854849, -77.43292221049703],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.654685666086019, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_00ac72e2cdd74d4c973e1c4ce6dc7d38 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5e8c2693b95ba182588355cbcfb5c7eb = $(`<div id="html_5e8c2693b95ba182588355cbcfb5c7eb" style="width: 100.0%; height: 100.0%;"><b>#14 I-66 W</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 201 (severe 4)<br>Expected for similar sites: 24.7<br>EB estimate: 197.3<br>Weighted excess: 177.1<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_00ac72e2cdd74d4c973e1c4ce6dc7d38.setContent(html_5e8c2693b95ba182588355cbcfb5c7eb);
+            
+        
+
+        circle_marker_9f23c1d64250d9339403a16cd6d3b238.bindPopup(popup_00ac72e2cdd74d4c973e1c4ce6dc7d38)
+        ;
+
+        
+    
+    
+            circle_marker_9f23c1d64250d9339403a16cd6d3b238.bindTooltip(
+                `<div>
+                     #14 I-66 W
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_8bfa1f2a2462dbce9eb5ced68053e8a0 = L.marker(
+                [38.84651656854849, -77.43292221049703],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_33a721b303254bbdfb17bbfcc48ccf70 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e14\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_8bfa1f2a2462dbce9eb5ced68053e8a0.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8bfa1f2a2462dbce9eb5ced68053e8a0.setIcon(div_icon_33a721b303254bbdfb17bbfcc48ccf70);
+            
+    
+            var circle_marker_06ce556473fbc0000a2867629859b4c3 = L.circleMarker(
+                [37.597514426600036, -77.49169476066633],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.603288335085868, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_f6236cd04f0f7584256a4eabb0f838ad = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ab3de5ac741e9023b5227c23bcd5ce1b = $(`<div id="html_ab3de5ac741e9023b5227c23bcd5ce1b" style="width: 100.0%; height: 100.0%;"><b>#15 I-64 W</b><br>Henrico — segment, freeway<br>Accidents 2016–19: 193 (severe 1)<br>Expected for similar sites: 8.1<br>EB estimate: 181.8<br>Weighted excess: 174.4<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_f6236cd04f0f7584256a4eabb0f838ad.setContent(html_ab3de5ac741e9023b5227c23bcd5ce1b);
+            
+        
+
+        circle_marker_06ce556473fbc0000a2867629859b4c3.bindPopup(popup_f6236cd04f0f7584256a4eabb0f838ad)
+        ;
+
+        
+    
+    
+            circle_marker_06ce556473fbc0000a2867629859b4c3.bindTooltip(
+                `<div>
+                     #15 I-64 W
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_1759ede1dbd9acfbb20b9dfecc840337 = L.marker(
+                [37.597514426600036, -77.49169476066633],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_ccf4c9937270984603d81601117325ce = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e15\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_1759ede1dbd9acfbb20b9dfecc840337.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1759ede1dbd9acfbb20b9dfecc840337.setIcon(div_icon_ccf4c9937270984603d81601117325ce);
+            
+    
+            var circle_marker_6e6abe0f20d5acc04b2492e6ae285dd6 = L.circleMarker(
+                [36.845866236377006, -76.1834461313412],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.573343139030214, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_2cb0d8d6bed06f9ec47ecce7c6551691 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_40dec2869f54e674453ca05be6c2d34b = $(`<div id="html_40dec2869f54e674453ca05be6c2d34b" style="width: 100.0%; height: 100.0%;"><b>#16 VA Beach Norfolk Expy E</b><br>Virginia Beach — segment, freeway<br>Accidents 2016–19: 190 (severe 3)<br>Expected for similar sites: 14.1<br>EB estimate: 183.7<br>Weighted excess: 172.8<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_2cb0d8d6bed06f9ec47ecce7c6551691.setContent(html_40dec2869f54e674453ca05be6c2d34b);
+            
+        
+
+        circle_marker_6e6abe0f20d5acc04b2492e6ae285dd6.bindPopup(popup_2cb0d8d6bed06f9ec47ecce7c6551691)
+        ;
+
+        
+    
+    
+            circle_marker_6e6abe0f20d5acc04b2492e6ae285dd6.bindTooltip(
+                `<div>
+                     #16 VA Beach Norfolk Expy E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0e3240c26531f8d4a7eed5d33d160414 = L.marker(
+                [36.845866236377006, -76.1834461313412],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_d1229c09154e4d123c62ffaf412eb7ba = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e16\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_0e3240c26531f8d4a7eed5d33d160414.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0e3240c26531f8d4a7eed5d33d160414.setIcon(div_icon_d1229c09154e4d123c62ffaf412eb7ba);
+            
+    
+            var circle_marker_774ebe10a14dd9d5de00f49479a58fc2 = L.circleMarker(
+                [38.963611252255376, -77.18312580773141],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.542017519818508, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_32e425c34ab60127b82e4ea435549801 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2e1a01c388e53ff9e1ab51747d885d16 = $(`<div id="html_2e1a01c388e53ff9e1ab51747d885d16" style="width: 100.0%; height: 100.0%;"><b>#17 Capital Beltway N</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 200 (severe 0)<br>Expected for similar sites: 24.7<br>EB estimate: 196.3<br>Weighted excess: 171.2<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_32e425c34ab60127b82e4ea435549801.setContent(html_2e1a01c388e53ff9e1ab51747d885d16);
+            
+        
+
+        circle_marker_774ebe10a14dd9d5de00f49479a58fc2.bindPopup(popup_32e425c34ab60127b82e4ea435549801)
+        ;
+
+        
+    
+    
+            circle_marker_774ebe10a14dd9d5de00f49479a58fc2.bindTooltip(
+                `<div>
+                     #17 Capital Beltway N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d81997dff400c618d594284114652953 = L.marker(
+                [38.963611252255376, -77.18312580773141],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_3e4add95c3307498aa70e5cc8d52b02a = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e17\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_d81997dff400c618d594284114652953.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d81997dff400c618d594284114652953.setIcon(div_icon_3e4add95c3307498aa70e5cc8d52b02a);
+            
+    
+            var circle_marker_cb350b3eab925302913ae16723138cc4 = L.circleMarker(
+                [38.675928872080405, -77.23690550560684],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.50954333136743, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_78e46e6e447ef0e1fd1572de3533ca4f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ded18c33cc698c4de3927bd2ba9c64f1 = $(`<div id="html_ded18c33cc698c4de3927bd2ba9c64f1" style="width: 100.0%; height: 100.0%;"><b>#18 I-95 S</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 197 (severe 1)<br>Expected for similar sites: 24.7<br>EB estimate: 193.4<br>Weighted excess: 169.5<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_78e46e6e447ef0e1fd1572de3533ca4f.setContent(html_ded18c33cc698c4de3927bd2ba9c64f1);
+            
+        
+
+        circle_marker_cb350b3eab925302913ae16723138cc4.bindPopup(popup_78e46e6e447ef0e1fd1572de3533ca4f)
+        ;
+
+        
+    
+    
+            circle_marker_cb350b3eab925302913ae16723138cc4.bindTooltip(
+                `<div>
+                     #18 I-95 S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6651adb9f080425bfbe066f09c4f00d7 = L.marker(
+                [38.675928872080405, -77.23690550560684],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_b523d28a14f093d13d97e3157a43a65a = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e18\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_6651adb9f080425bfbe066f09c4f00d7.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6651adb9f080425bfbe066f09c4f00d7.setIcon(div_icon_b523d28a14f093d13d97e3157a43a65a);
+            
+    
+            var circle_marker_22b073ac6dd3985d6fe89660af5189a1 = L.circleMarker(
+                [38.954007035621984, -77.19427042344758],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.395736477407134, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_152bd560e29c6df82c5091dd3def24c7 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_43d0ad8f3cc00cde7e7d6cd03a1a35d0 = $(`<div id="html_43d0ad8f3cc00cde7e7d6cd03a1a35d0" style="width: 100.0%; height: 100.0%;"><b>#19 Capital Beltway N</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 191 (severe 1)<br>Expected for similar sites: 24.7<br>EB estimate: 187.5<br>Weighted excess: 163.6<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_152bd560e29c6df82c5091dd3def24c7.setContent(html_43d0ad8f3cc00cde7e7d6cd03a1a35d0);
+            
+        
+
+        circle_marker_22b073ac6dd3985d6fe89660af5189a1.bindPopup(popup_152bd560e29c6df82c5091dd3def24c7)
+        ;
+
+        
+    
+    
+            circle_marker_22b073ac6dd3985d6fe89660af5189a1.bindTooltip(
+                `<div>
+                     #19 Capital Beltway N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b6036d7bac5d720088a9ab857adc070e = L.marker(
+                [38.954007035621984, -77.19427042344758],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_709fc18171cdebd29470569b7b63cab6 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e19\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_b6036d7bac5d720088a9ab857adc070e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b6036d7bac5d720088a9ab857adc070e.setIcon(div_icon_709fc18171cdebd29470569b7b63cab6);
+            
+    
+            var circle_marker_bcb52ec4580328c88778892dbfb2cadb = L.circleMarker(
+                [38.82995064495936, -77.11342089627432],
+                {"bubblingMouseEvents": true, "color": "#d1495b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d1495b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.373882977778477, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_7efef1bd6f3e41ed1282c5d88e010764 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_eab7ff0618ad9da78bad3b5d97b2888e = $(`<div id="html_eab7ff0618ad9da78bad3b5d97b2888e" style="width: 100.0%; height: 100.0%;"><b>#20 Seminary Rd</b><br>Alexandria — intersection, local<br>Accidents 2016–19: 183 (severe 2)<br>Expected for similar sites: 15.6<br>EB estimate: 176.0<br>Weighted excess: 162.5<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_7efef1bd6f3e41ed1282c5d88e010764.setContent(html_eab7ff0618ad9da78bad3b5d97b2888e);
+            
+        
+
+        circle_marker_bcb52ec4580328c88778892dbfb2cadb.bindPopup(popup_7efef1bd6f3e41ed1282c5d88e010764)
+        ;
+
+        
+    
+    
+            circle_marker_bcb52ec4580328c88778892dbfb2cadb.bindTooltip(
+                `<div>
+                     #20 Seminary Rd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2e610e215242b3ec65cfa4f42efe4f4a = L.marker(
+                [38.82995064495936, -77.11342089627432],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_c0ce78e03d70319a385052ffd4b00119 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e20\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_2e610e215242b3ec65cfa4f42efe4f4a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2e610e215242b3ec65cfa4f42efe4f4a.setIcon(div_icon_c0ce78e03d70319a385052ffd4b00119);
+            
+    
+            var circle_marker_c1cfb7ab0076afcef72e40cafe4a5392 = L.circleMarker(
+                [36.80719035623797, -76.195739827337],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.338592321206864, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_296a0e040716d70030f07f436f582c07 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9820c8b3ccddd4bf44208bdbc643c3e0 = $(`<div id="html_9820c8b3ccddd4bf44208bdbc643c3e0" style="width: 100.0%; height: 100.0%;"><b>#21 I-64 E</b><br>Virginia Beach — segment, freeway<br>Accidents 2016–19: 180 (severe 1)<br>Expected for similar sites: 14.1<br>EB estimate: 174.0<br>Weighted excess: 160.7<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_296a0e040716d70030f07f436f582c07.setContent(html_9820c8b3ccddd4bf44208bdbc643c3e0);
+            
+        
+
+        circle_marker_c1cfb7ab0076afcef72e40cafe4a5392.bindPopup(popup_296a0e040716d70030f07f436f582c07)
+        ;
+
+        
+    
+    
+            circle_marker_c1cfb7ab0076afcef72e40cafe4a5392.bindTooltip(
+                `<div>
+                     #21 I-64 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b89e41de549038eedce0f17ce2479d9a = L.marker(
+                [36.80719035623797, -76.195739827337],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_87dc66375e81d75d1fdad4e08ec06518 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e21\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_b89e41de549038eedce0f17ce2479d9a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b89e41de549038eedce0f17ce2479d9a.setIcon(div_icon_87dc66375e81d75d1fdad4e08ec06518);
+            
+    
+            var circle_marker_aa2c9f5a38ada001618b3be548a7f467 = L.circleMarker(
+                [38.83685832197701, -77.44720959779409],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.143401371168402, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_83240201e8b5e885bd2f510b1c50fcb9 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_96e84cac9f0873e8522aa72e6f09e6f4 = $(`<div id="html_96e84cac9f0873e8522aa72e6f09e6f4" style="width: 100.0%; height: 100.0%;"><b>#22 I-66 E</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 173 (severe 5)<br>Expected for similar sites: 24.7<br>EB estimate: 169.9<br>Weighted excess: 151.0<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_83240201e8b5e885bd2f510b1c50fcb9.setContent(html_96e84cac9f0873e8522aa72e6f09e6f4);
+            
+        
+
+        circle_marker_aa2c9f5a38ada001618b3be548a7f467.bindPopup(popup_83240201e8b5e885bd2f510b1c50fcb9)
+        ;
+
+        
+    
+    
+            circle_marker_aa2c9f5a38ada001618b3be548a7f467.bindTooltip(
+                `<div>
+                     #22 I-66 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_932080fb5a248e155b9a8f8c7319de29 = L.marker(
+                [38.83685832197701, -77.44720959779409],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_b63c0ebdeb959dea07dcd1e1895171e3 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e22\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_932080fb5a248e155b9a8f8c7319de29.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_932080fb5a248e155b9a8f8c7319de29.setIcon(div_icon_b63c0ebdeb959dea07dcd1e1895171e3);
+            
+    
+            var circle_marker_047071f865e4212fcb76b31255205e9d = L.circleMarker(
+                [38.74045769462719, -77.18985643709789],
+                {"bubblingMouseEvents": true, "color": "#d1495b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d1495b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.084165735152805, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_e4aeb6c6d2d055d210ba7ae65dbbdec4 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c6dc0596949c91d0d2b11f499be2c9f8 = $(`<div id="html_c6dc0596949c91d0d2b11f499be2c9f8" style="width: 100.0%; height: 100.0%;"><b>#23 Fairfax County Pkwy</b><br>Fairfax County — intersection, arterial<br>Accidents 2016–19: 167 (severe 2)<br>Expected for similar sites: 7.1<br>EB estimate: 153.1<br>Weighted excess: 148.1<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_e4aeb6c6d2d055d210ba7ae65dbbdec4.setContent(html_c6dc0596949c91d0d2b11f499be2c9f8);
+            
+        
+
+        circle_marker_047071f865e4212fcb76b31255205e9d.bindPopup(popup_e4aeb6c6d2d055d210ba7ae65dbbdec4)
+        ;
+
+        
+    
+    
+            circle_marker_047071f865e4212fcb76b31255205e9d.bindTooltip(
+                `<div>
+                     #23 Fairfax County Pkwy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_7e1bf800c3f6ad32f808196de350e174 = L.marker(
+                [38.74045769462719, -77.18985643709789],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_14b62e159b8e21dc7dad99a2a85c9041 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e23\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_7e1bf800c3f6ad32f808196de350e174.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_7e1bf800c3f6ad32f808196de350e174.setIcon(div_icon_14b62e159b8e21dc7dad99a2a85c9041);
+            
+    
+            var circle_marker_e945c127ab370980c2b67d9203952bf1 = L.circleMarker(
+                [38.67031093209879, -77.25279976543206],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.980797759687574, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_0dc4bb7e68567d6974f0bdd7ee86c4a2 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ea7ca7fbd502153ed28de0e47423f981 = $(`<div id="html_ea7ca7fbd502153ed28de0e47423f981" style="width: 100.0%; height: 100.0%;"><b>#24 Gordon Blvd</b><br>Prince William — segment, arterial<br>Accidents 2016–19: 162 (severe 0)<br>Expected for similar sites: 6.1<br>EB estimate: 149.7<br>Weighted excess: 143.1<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_0dc4bb7e68567d6974f0bdd7ee86c4a2.setContent(html_ea7ca7fbd502153ed28de0e47423f981);
+            
+        
+
+        circle_marker_e945c127ab370980c2b67d9203952bf1.bindPopup(popup_0dc4bb7e68567d6974f0bdd7ee86c4a2)
+        ;
+
+        
+    
+    
+            circle_marker_e945c127ab370980c2b67d9203952bf1.bindTooltip(
+                `<div>
+                     #24 Gordon Blvd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4b70850ae2b5ca75a48075577f581a1f = L.marker(
+                [38.67031093209879, -77.25279976543206],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_1aca59e4fac5c8a5897c31467d627b95 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e24\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_4b70850ae2b5ca75a48075577f581a1f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4b70850ae2b5ca75a48075577f581a1f.setIcon(div_icon_1aca59e4fac5c8a5897c31467d627b95);
+            
+    
+            var circle_marker_bbc3db888407a494a22b7cab68eab65d = L.circleMarker(
+                [38.52266725931299, -77.36918208801447],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.919665147926711, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_1309898b8984bf71bc8454490c3fe1ce = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_3108b2c3dc7ec6fe8ce7888c53d97173 = $(`<div id="html_3108b2c3dc7ec6fe8ce7888c53d97173" style="width: 100.0%; height: 100.0%;"><b>#25 I-95 N</b><br>Prince William — segment, freeway<br>Accidents 2016–19: 155 (severe 6)<br>Expected for similar sites: 17.9<br>EB estimate: 151.1<br>Weighted excess: 140.2<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_1309898b8984bf71bc8454490c3fe1ce.setContent(html_3108b2c3dc7ec6fe8ce7888c53d97173);
+            
+        
+
+        circle_marker_bbc3db888407a494a22b7cab68eab65d.bindPopup(popup_1309898b8984bf71bc8454490c3fe1ce)
+        ;
+
+        
+    
+    
+            circle_marker_bbc3db888407a494a22b7cab68eab65d.bindTooltip(
+                `<div>
+                     #25 I-95 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_73e4bfd0ee971e7625151f48d63a99ed = L.marker(
+                [38.52266725931299, -77.36918208801447],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_5d34b55b56d111097f58667f24fc8476 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e25\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_73e4bfd0ee971e7625151f48d63a99ed.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_73e4bfd0ee971e7625151f48d63a99ed.setIcon(div_icon_5d34b55b56d111097f58667f24fc8476);
+            
+    
+            var circle_marker_7a230ff96a250fcb34f2d36f477530d9 = L.circleMarker(
+                [38.86517536339003, -77.2203382615356],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.913110602060858, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_8db11ed42f813b1667be0b9326da68f8 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_b7285fe3d8cac5b63df4b4c5b04ba717 = $(`<div id="html_b7285fe3d8cac5b63df4b4c5b04ba717" style="width: 100.0%; height: 100.0%;"><b>#26 Capital Beltway S</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 168 (severe 0)<br>Expected for similar sites: 24.7<br>EB estimate: 165.0<br>Weighted excess: 139.9<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_8db11ed42f813b1667be0b9326da68f8.setContent(html_b7285fe3d8cac5b63df4b4c5b04ba717);
+            
+        
+
+        circle_marker_7a230ff96a250fcb34f2d36f477530d9.bindPopup(popup_8db11ed42f813b1667be0b9326da68f8)
+        ;
+
+        
+    
+    
+            circle_marker_7a230ff96a250fcb34f2d36f477530d9.bindTooltip(
+                `<div>
+                     #26 Capital Beltway S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2c3a457a74d12f1feeb9b5ae9c099fba = L.marker(
+                [38.86517536339003, -77.2203382615356],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_c39b30c6ee4b7fcf5ae5fc55cb171105 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e26\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_2c3a457a74d12f1feeb9b5ae9c099fba.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2c3a457a74d12f1feeb9b5ae9c099fba.setIcon(div_icon_c39b30c6ee4b7fcf5ae5fc55cb171105);
+            
+    
+            var circle_marker_fbbfad01d5b3236f1c3c7011d61d1e62 = L.circleMarker(
+                [38.80207689843835, -77.16359075503698],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.892375761081905, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_c607cd67bf50d5c672ff82685058feb4 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5833bc4a6cf9db401817f51eaaa88c13 = $(`<div id="html_5833bc4a6cf9db401817f51eaaa88c13" style="width: 100.0%; height: 100.0%;"><b>#27 I-395 N</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 167 (severe 0)<br>Expected for similar sites: 24.7<br>EB estimate: 164.0<br>Weighted excess: 138.9<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_c607cd67bf50d5c672ff82685058feb4.setContent(html_5833bc4a6cf9db401817f51eaaa88c13);
+            
+        
+
+        circle_marker_fbbfad01d5b3236f1c3c7011d61d1e62.bindPopup(popup_c607cd67bf50d5c672ff82685058feb4)
+        ;
+
+        
+    
+    
+            circle_marker_fbbfad01d5b3236f1c3c7011d61d1e62.bindTooltip(
+                `<div>
+                     #27 I-395 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_9d91263e79a23404745bec7c4c11b1b3 = L.marker(
+                [38.80207689843835, -77.16359075503698],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_86c739492b05f60ebdba0d7e089c386b = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e27\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_9d91263e79a23404745bec7c4c11b1b3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9d91263e79a23404745bec7c4c11b1b3.setIcon(div_icon_86c739492b05f60ebdba0d7e089c386b);
+            
+    
+            var circle_marker_656731a8239ea7a918269544fed8f972 = L.circleMarker(
+                [37.547810130024544, -77.43140347041583],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.889489303506418, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_005dc568ff057fddc684d41acf04f06d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_acb56646c523fd73ad10ed41a0957f00 = $(`<div id="html_acb56646c523fd73ad10ed41a0957f00" style="width: 100.0%; height: 100.0%;"><b>#28 I-95 N</b><br>Richmond City — segment, freeway<br>Accidents 2016–19: 152 (severe 4)<br>Expected for similar sites: 11.7<br>EB estimate: 146.0<br>Weighted excess: 138.7<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_005dc568ff057fddc684d41acf04f06d.setContent(html_acb56646c523fd73ad10ed41a0957f00);
+            
+        
+
+        circle_marker_656731a8239ea7a918269544fed8f972.bindPopup(popup_005dc568ff057fddc684d41acf04f06d)
+        ;
+
+        
+    
+    
+            circle_marker_656731a8239ea7a918269544fed8f972.bindTooltip(
+                `<div>
+                     #28 I-95 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4d31c8f94ce7f667732b9ea4f3fa31ae = L.marker(
+                [37.547810130024544, -77.43140347041583],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_e9ba4ded4dab778db65cb38c943633ad = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e28\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_4d31c8f94ce7f667732b9ea4f3fa31ae.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4d31c8f94ce7f667732b9ea4f3fa31ae.setIcon(div_icon_e9ba4ded4dab778db65cb38c943633ad);
+            
+    
+            var circle_marker_659cb504247c4ed5f407c853ddd3ce28 = L.circleMarker(
+                [37.5527331255101, -77.44349164504585],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.856989983329424, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_c3ecc3b28b74914f550de46a763beab2 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9bf1ec2000160e49a506d64d104253e1 = $(`<div id="html_9bf1ec2000160e49a506d64d104253e1" style="width: 100.0%; height: 100.0%;"><b>#29 I-95 N</b><br>Richmond City — segment, freeway<br>Accidents 2016–19: 153 (severe 2)<br>Expected for similar sites: 11.7<br>EB estimate: 146.9<br>Weighted excess: 137.2<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_c3ecc3b28b74914f550de46a763beab2.setContent(html_9bf1ec2000160e49a506d64d104253e1);
+            
+        
+
+        circle_marker_659cb504247c4ed5f407c853ddd3ce28.bindPopup(popup_c3ecc3b28b74914f550de46a763beab2)
+        ;
+
+        
+    
+    
+            circle_marker_659cb504247c4ed5f407c853ddd3ce28.bindTooltip(
+                `<div>
+                     #29 I-95 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_c3a03696fbda79445378e7b0aac76b6c = L.marker(
+                [37.5527331255101, -77.44349164504585],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_9b158df8fc3bb2b093810c0994ea526e = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e29\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_c3a03696fbda79445378e7b0aac76b6c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c3a03696fbda79445378e7b0aac76b6c.setIcon(div_icon_9b158df8fc3bb2b093810c0994ea526e);
+            
+    
+            var circle_marker_959932bc21047743a3b6577cd0cd3822 = L.circleMarker(
+                [38.81572744873737, -77.13823962179907],
+                {"bubblingMouseEvents": true, "color": "#d1495b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d1495b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.83796113007537, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_cfdfd00dec9588eb37ca5259e77182af = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4670e88d58a4b657952f310f603088fb = $(`<div id="html_4670e88d58a4b657952f310f603088fb" style="width: 100.0%; height: 100.0%;"><b>#30 Duke St</b><br>Alexandria — intersection, local<br>Accidents 2016–19: 156 (severe 1)<br>Expected for similar sites: 13.6<br>EB estimate: 149.3<br>Weighted excess: 136.3<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_cfdfd00dec9588eb37ca5259e77182af.setContent(html_4670e88d58a4b657952f310f603088fb);
+            
+        
+
+        circle_marker_959932bc21047743a3b6577cd0cd3822.bindPopup(popup_cfdfd00dec9588eb37ca5259e77182af)
+        ;
+
+        
+    
+    
+            circle_marker_959932bc21047743a3b6577cd0cd3822.bindTooltip(
+                `<div>
+                     #30 Duke St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2542cd47f6cfc0828ee6b5ac087fb5e6 = L.marker(
+                [38.81572744873737, -77.13823962179907],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_09c3d7702b9bc55f105cdd15337a8af9 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e30\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_2542cd47f6cfc0828ee6b5ac087fb5e6.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2542cd47f6cfc0828ee6b5ac087fb5e6.setIcon(div_icon_09c3d7702b9bc55f105cdd15337a8af9);
+            
+    
+            var circle_marker_f8500fdaaf1f33715592c75968658388 = L.circleMarker(
+                [38.93148954623275, -77.21130691076701],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.740993451046709, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_9d4149cd697bcf931f374710d2e77779 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_22fdae37a2b2f2707339b7d3397be2e9 = $(`<div id="html_22fdae37a2b2f2707339b7d3397be2e9" style="width: 100.0%; height: 100.0%;"><b>#31 Capital Beltway S</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 156 (severe 3)<br>Expected for similar sites: 24.7<br>EB estimate: 153.3<br>Weighted excess: 131.8<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_9d4149cd697bcf931f374710d2e77779.setContent(html_22fdae37a2b2f2707339b7d3397be2e9);
+            
+        
+
+        circle_marker_f8500fdaaf1f33715592c75968658388.bindPopup(popup_9d4149cd697bcf931f374710d2e77779)
+        ;
+
+        
+    
+    
+            circle_marker_f8500fdaaf1f33715592c75968658388.bindTooltip(
+                `<div>
+                     #31 Capital Beltway S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_652b2a4ddc0f227819e46a54f54b0d3f = L.marker(
+                [38.93148954623275, -77.21130691076701],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_99c49f992dc39193d577a51b727c46ef = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e31\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_652b2a4ddc0f227819e46a54f54b0d3f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_652b2a4ddc0f227819e46a54f54b0d3f.setIcon(div_icon_99c49f992dc39193d577a51b727c46ef);
+            
+    
+            var circle_marker_fdc0bf34283e32c60ed54c69be58e517 = L.circleMarker(
+                [38.77391462748866, -77.18200095204905],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.729532613451944, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_347b633de55ffadcc6e2f1ce011a1e3e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_61645c84df89afe428034d5493bcc94a = $(`<div id="html_61645c84df89afe428034d5493bcc94a" style="width: 100.0%; height: 100.0%;"><b>#32 I-95 S</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 158 (severe 1)<br>Expected for similar sites: 24.7<br>EB estimate: 155.2<br>Weighted excess: 131.3<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_347b633de55ffadcc6e2f1ce011a1e3e.setContent(html_61645c84df89afe428034d5493bcc94a);
+            
+        
+
+        circle_marker_fdc0bf34283e32c60ed54c69be58e517.bindPopup(popup_347b633de55ffadcc6e2f1ce011a1e3e)
+        ;
+
+        
+    
+    
+            circle_marker_fdc0bf34283e32c60ed54c69be58e517.bindTooltip(
+                `<div>
+                     #32 I-95 S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f572edcb0c2c620f94b7eb584959f55c = L.marker(
+                [38.77391462748866, -77.18200095204905],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_1c43eafd34d98237f314d95144234d7d = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e32\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_f572edcb0c2c620f94b7eb584959f55c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f572edcb0c2c620f94b7eb584959f55c.setIcon(div_icon_1c43eafd34d98237f314d95144234d7d);
+            
+    
+            var circle_marker_96054d55c9f9f73222fa701554a2e5bf = L.circleMarker(
+                [37.55597307142125, -77.40963160948532],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.726903248244575, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_f626903aab6ed0c95fb899d235b73f5d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a7614faa55266647119668f9832be9f9 = $(`<div id="html_a7614faa55266647119668f9832be9f9" style="width: 100.0%; height: 100.0%;"><b>#33 I-64 W</b><br>Richmond City — segment, freeway<br>Accidents 2016–19: 148 (severe 1)<br>Expected for similar sites: 11.7<br>EB estimate: 142.2<br>Weighted excess: 131.2<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_f626903aab6ed0c95fb899d235b73f5d.setContent(html_a7614faa55266647119668f9832be9f9);
+            
+        
+
+        circle_marker_96054d55c9f9f73222fa701554a2e5bf.bindPopup(popup_f626903aab6ed0c95fb899d235b73f5d)
+        ;
+
+        
+    
+    
+            circle_marker_96054d55c9f9f73222fa701554a2e5bf.bindTooltip(
+                `<div>
+                     #33 I-64 W
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4d50df857cfd4edad0e30d205a944bdb = L.marker(
+                [37.55597307142125, -77.40963160948532],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_137d560a1b8276d3ded529324cb851ba = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e33\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_4d50df857cfd4edad0e30d205a944bdb.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4d50df857cfd4edad0e30d205a944bdb.setIcon(div_icon_137d560a1b8276d3ded529324cb851ba);
+            
+    
+            var circle_marker_4e81229d6d8674e7d19073f5e1f550e4 = L.circleMarker(
+                [38.79074565658928, -77.1759829541636],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.550093151567967, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_1f5ccc2107afbdba7f0f6cb5d98e0607 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5ea7d0d64782001e75ca9e0b28bff122 = $(`<div id="html_5ea7d0d64782001e75ca9e0b28bff122" style="width: 100.0%; height: 100.0%;"><b>#34 I-95 S</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 151 (severe 0)<br>Expected for similar sites: 24.7<br>EB estimate: 148.4<br>Weighted excess: 123.2<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_1f5ccc2107afbdba7f0f6cb5d98e0607.setContent(html_5ea7d0d64782001e75ca9e0b28bff122);
+            
+        
+
+        circle_marker_4e81229d6d8674e7d19073f5e1f550e4.bindPopup(popup_1f5ccc2107afbdba7f0f6cb5d98e0607)
+        ;
+
+        
+    
+    
+            circle_marker_4e81229d6d8674e7d19073f5e1f550e4.bindTooltip(
+                `<div>
+                     #34 I-95 S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4a5ce453f5bad3b49564cba2e2a1cb3c = L.marker(
+                [38.79074565658928, -77.1759829541636],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_b57506593303af9edceb80949d9d0038 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e34\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_4a5ce453f5bad3b49564cba2e2a1cb3c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4a5ce453f5bad3b49564cba2e2a1cb3c.setIcon(div_icon_b57506593303af9edceb80949d9d0038);
+            
+    
+            var circle_marker_ece920821aaf18a74906cd5d4ccfb4ca = L.circleMarker(
+                [37.58701731488509, -77.47148146785995],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.520495222940651, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_dca331430acdccb5642c4d4302b9db80 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_781e20bffcb28f8fab5274bcc6110689 = $(`<div id="html_781e20bffcb28f8fab5274bcc6110689" style="width: 100.0%; height: 100.0%;"><b>#35 I-64 W</b><br>Richmond City — segment, freeway<br>Accidents 2016–19: 137 (severe 2)<br>Expected for similar sites: 11.7<br>EB estimate: 131.6<br>Weighted excess: 121.9<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_dca331430acdccb5642c4d4302b9db80.setContent(html_781e20bffcb28f8fab5274bcc6110689);
+            
+        
+
+        circle_marker_ece920821aaf18a74906cd5d4ccfb4ca.bindPopup(popup_dca331430acdccb5642c4d4302b9db80)
+        ;
+
+        
+    
+    
+            circle_marker_ece920821aaf18a74906cd5d4ccfb4ca.bindTooltip(
+                `<div>
+                     #35 I-64 W
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d80cab69d52b6a788c1f786a567713d5 = L.marker(
+                [37.58701731488509, -77.47148146785995],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_7ba60609b161794b61069f2844bcb48d = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e35\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_d80cab69d52b6a788c1f786a567713d5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d80cab69d52b6a788c1f786a567713d5.setIcon(div_icon_7ba60609b161794b61069f2844bcb48d);
+            
+    
+            var circle_marker_1b74d39c9006e7a25c2029a043cb9cf1 = L.circleMarker(
+                [36.845788723847015, -76.19632845539299],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.43892263464214, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_53d4d2f641cad072709e7c4b11440c1b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d69cc8d978e097353490a17a0e550e2e = $(`<div id="html_d69cc8d978e097353490a17a0e550e2e" style="width: 100.0%; height: 100.0%;"><b>#36 I-64 E</b><br>Norfolk — segment, freeway<br>Accidents 2016–19: 134 (severe 3)<br>Expected for similar sites: 14.8<br>EB estimate: 129.9<br>Weighted excess: 118.3<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_53d4d2f641cad072709e7c4b11440c1b.setContent(html_d69cc8d978e097353490a17a0e550e2e);
+            
+        
+
+        circle_marker_1b74d39c9006e7a25c2029a043cb9cf1.bindPopup(popup_53d4d2f641cad072709e7c4b11440c1b)
+        ;
+
+        
+    
+    
+            circle_marker_1b74d39c9006e7a25c2029a043cb9cf1.bindTooltip(
+                `<div>
+                     #36 I-64 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_66efbcce7d1e3454bdc804394eab67fc = L.marker(
+                [36.845788723847015, -76.19632845539299],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_d11261275a129522f9abaee0e1573f6e = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e36\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_66efbcce7d1e3454bdc804394eab67fc.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_66efbcce7d1e3454bdc804394eab67fc.setIcon(div_icon_d11261275a129522f9abaee0e1573f6e);
+            
+    
+            var circle_marker_199d3375396cff45074b36187ebbd619 = L.circleMarker(
+                [38.6707364707445, -77.25113638924032],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.396136339316383, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_890df8df9bc5bff64b2507747d96ebef = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e840dba16e227e028c159c82ef86be4e = $(`<div id="html_e840dba16e227e028c159c82ef86be4e" style="width: 100.0%; height: 100.0%;"><b>#37 I-95 N</b><br>Prince William — segment, freeway<br>Accidents 2016–19: 137 (severe 1)<br>Expected for similar sites: 17.9<br>EB estimate: 133.6<br>Weighted excess: 116.5<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_890df8df9bc5bff64b2507747d96ebef.setContent(html_e840dba16e227e028c159c82ef86be4e);
+            
+        
+
+        circle_marker_199d3375396cff45074b36187ebbd619.bindPopup(popup_890df8df9bc5bff64b2507747d96ebef)
+        ;
+
+        
+    
+    
+            circle_marker_199d3375396cff45074b36187ebbd619.bindTooltip(
+                `<div>
+                     #37 I-95 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_eb0ace0046ffda930e44f75dddb7f830 = L.marker(
+                [38.6707364707445, -77.25113638924032],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_28adcce48517b02674d03975d2a06f90 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e37\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_eb0ace0046ffda930e44f75dddb7f830.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_eb0ace0046ffda930e44f75dddb7f830.setIcon(div_icon_28adcce48517b02674d03975d2a06f90);
+            
+    
+            var circle_marker_e66da8fb8e4103209d3d2b60e972eed0 = L.circleMarker(
+                [38.837120363718306, -77.4472493030751],
+                {"bubblingMouseEvents": true, "color": "#d1495b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d1495b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.322032473325905, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_c55d7672a563f88eb7baa66f3a25035e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_836dcafce41b59a3db884ec6843a4f41 = $(`<div id="html_836dcafce41b59a3db884ec6843a4f41" style="width: 100.0%; height: 100.0%;"><b>#38 Lee Hwy</b><br>Fairfax County — intersection, arterial<br>Accidents 2016–19: 132 (severe 0)<br>Expected for similar sites: 7.1<br>EB estimate: 121.2<br>Weighted excess: 113.3<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_c55d7672a563f88eb7baa66f3a25035e.setContent(html_836dcafce41b59a3db884ec6843a4f41);
+            
+        
+
+        circle_marker_e66da8fb8e4103209d3d2b60e972eed0.bindPopup(popup_c55d7672a563f88eb7baa66f3a25035e)
+        ;
+
+        
+    
+    
+            circle_marker_e66da8fb8e4103209d3d2b60e972eed0.bindTooltip(
+                `<div>
+                     #38 Lee Hwy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_02be2f8a7447a5f097136c36a2fdc0d1 = L.marker(
+                [38.837120363718306, -77.4472493030751],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_73467a58b73993bd28a4c5ace2910a3c = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e38\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_02be2f8a7447a5f097136c36a2fdc0d1.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_02be2f8a7447a5f097136c36a2fdc0d1.setIcon(div_icon_73467a58b73993bd28a4c5ace2910a3c);
+            
+    
+            var circle_marker_8fec46837d08692085d3dea467c90afc = L.circleMarker(
+                [36.874904359396005, -76.19725735937669],
+                {"bubblingMouseEvents": true, "color": "#d1495b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d1495b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.23755856129158, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_e5068ba4aee08ca6d24aa6955fe54ca7 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_f055548cb311aec0161762e763a1ee7d = $(`<div id="html_f055548cb311aec0161762e763a1ee7d" style="width: 100.0%; height: 100.0%;"><b>#39 Northampton Blvd</b><br>Norfolk — intersection, arterial<br>Accidents 2016–19: 128 (severe 0)<br>Expected for similar sites: 8.6<br>EB estimate: 119.3<br>Weighted excess: 109.7<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_e5068ba4aee08ca6d24aa6955fe54ca7.setContent(html_f055548cb311aec0161762e763a1ee7d);
+            
+        
+
+        circle_marker_8fec46837d08692085d3dea467c90afc.bindPopup(popup_e5068ba4aee08ca6d24aa6955fe54ca7)
+        ;
+
+        
+    
+    
+            circle_marker_8fec46837d08692085d3dea467c90afc.bindTooltip(
+                `<div>
+                     #39 Northampton Blvd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_45d570c65c7f62352317503f7f70a733 = L.marker(
+                [36.874904359396005, -76.19725735937669],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_d725fe515c1cbbe4943849d34cfb7ea6 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e39\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_45d570c65c7f62352317503f7f70a733.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_45d570c65c7f62352317503f7f70a733.setIcon(div_icon_d725fe515c1cbbe4943849d34cfb7ea6);
+            
+    
+            var circle_marker_8996e0fe51cb1ae085369ad741634525 = L.circleMarker(
+                [36.844366220337236, -76.1964219591417],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.128828159323685, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_977684689313d64d41b61bac72c9e6f3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e4d4ecc28a6edfcb6794583080a6ed39 = $(`<div id="html_e4d4ecc28a6edfcb6794583080a6ed39" style="width: 100.0%; height: 100.0%;"><b>#40 VA Beach Norfolk Expy E</b><br>Norfolk — segment, freeway<br>Accidents 2016–19: 123 (severe 1)<br>Expected for similar sites: 14.8<br>EB estimate: 119.3<br>Weighted excess: 105.2<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_977684689313d64d41b61bac72c9e6f3.setContent(html_e4d4ecc28a6edfcb6794583080a6ed39);
+            
+        
+
+        circle_marker_8996e0fe51cb1ae085369ad741634525.bindPopup(popup_977684689313d64d41b61bac72c9e6f3)
+        ;
+
+        
+    
+    
+            circle_marker_8996e0fe51cb1ae085369ad741634525.bindTooltip(
+                `<div>
+                     #40 VA Beach Norfolk Expy E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_c618f566095a8b2a2b546e462f5d6eb7 = L.marker(
+                [36.844366220337236, -76.1964219591417],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_023eef767cc55f5e343ad1229a6d4174 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e40\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_c618f566095a8b2a2b546e462f5d6eb7.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c618f566095a8b2a2b546e462f5d6eb7.setIcon(div_icon_023eef767cc55f5e343ad1229a6d4174);
+            
+    
+            var circle_marker_5ad81c04fb8d04c31a057463f9197ab7 = L.circleMarker(
+                [37.204223274241876, -76.57364456060927],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.101469177539162, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_be8ab0dc96e78a74a71b601402cd6b8e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_840c8799e46747e71ace82a51ed12c83 = $(`<div id="html_840c8799e46747e71ace82a51ed12c83" style="width: 100.0%; height: 100.0%;"><b>#41 I-64 E</b><br>Newport News — segment, freeway<br>Accidents 2016–19: 116 (severe 5)<br>Expected for similar sites: 13.9<br>EB estimate: 112.3<br>Weighted excess: 104.1<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_be8ab0dc96e78a74a71b601402cd6b8e.setContent(html_840c8799e46747e71ace82a51ed12c83);
+            
+        
+
+        circle_marker_5ad81c04fb8d04c31a057463f9197ab7.bindPopup(popup_be8ab0dc96e78a74a71b601402cd6b8e)
+        ;
+
+        
+    
+    
+            circle_marker_5ad81c04fb8d04c31a057463f9197ab7.bindTooltip(
+                `<div>
+                     #41 I-64 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_cf160bee3e71c4052371f948cae43473 = L.marker(
+                [37.204223274241876, -76.57364456060927],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_199c7a4bd327c7bc94bc2d56719478af = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e41\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_cf160bee3e71c4052371f948cae43473.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_cf160bee3e71c4052371f948cae43473.setIcon(div_icon_199c7a4bd327c7bc94bc2d56719478af);
+            
+    
+            var circle_marker_168ac7d724d3b18ad28cd95ece5f4dae = L.circleMarker(
+                [38.54957340257674, -77.34352850624563],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.080705406820497, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_bdc143910a92a91e1a04008d0d37c03d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ff635570e15658b3e356d9d2d2089fd6 = $(`<div id="html_ff635570e15658b3e356d9d2d2089fd6" style="width: 100.0%; height: 100.0%;"><b>#42 I-95 N</b><br>Prince William — segment, freeway<br>Accidents 2016–19: 117 (severe 6)<br>Expected for similar sites: 17.9<br>EB estimate: 114.2<br>Weighted excess: 103.3<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_bdc143910a92a91e1a04008d0d37c03d.setContent(html_ff635570e15658b3e356d9d2d2089fd6);
+            
+        
+
+        circle_marker_168ac7d724d3b18ad28cd95ece5f4dae.bindPopup(popup_bdc143910a92a91e1a04008d0d37c03d)
+        ;
+
+        
+    
+    
+            circle_marker_168ac7d724d3b18ad28cd95ece5f4dae.bindTooltip(
+                `<div>
+                     #42 I-95 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_90bc75e4030d94dae3cf590ad94d4522 = L.marker(
+                [38.54957340257674, -77.34352850624563],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_6f3016b35595566196dfb8ec6d6b9bfa = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e42\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_90bc75e4030d94dae3cf590ad94d4522.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_90bc75e4030d94dae3cf590ad94d4522.setIcon(div_icon_6f3016b35595566196dfb8ec6d6b9bfa);
+            
+    
+            var circle_marker_e219fdfd3c1257c876d4d69a8452b453 = L.circleMarker(
+                [38.800501680082085, -77.0780321169024],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.023852914156471, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_6e89709d97bf1d726b3d110fff169082 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_b42f04214e52f91593d18f6dce02cd9c = $(`<div id="html_b42f04214e52f91593d18f6dce02cd9c" style="width: 100.0%; height: 100.0%;"><b>#43 Capital Beltway W</b><br>Alexandria — segment, freeway<br>Accidents 2016–19: 127 (severe 2)<br>Expected for similar sites: 26.1<br>EB estimate: 125.0<br>Weighted excess: 101.0<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_6e89709d97bf1d726b3d110fff169082.setContent(html_b42f04214e52f91593d18f6dce02cd9c);
+            
+        
+
+        circle_marker_e219fdfd3c1257c876d4d69a8452b453.bindPopup(popup_6e89709d97bf1d726b3d110fff169082)
+        ;
+
+        
+    
+    
+            circle_marker_e219fdfd3c1257c876d4d69a8452b453.bindTooltip(
+                `<div>
+                     #43 Capital Beltway W
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_49c5da55975a8efa487644a372557e79 = L.marker(
+                [38.800501680082085, -77.0780321169024],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_62f80ed1e2b0e803c281313ad638d6b9 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e43\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_49c5da55975a8efa487644a372557e79.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_49c5da55975a8efa487644a372557e79.setIcon(div_icon_62f80ed1e2b0e803c281313ad638d6b9);
+            
+    
+            var circle_marker_3d9916cbef183087230683323f6d866a = L.circleMarker(
+                [37.54890641136412, -77.43316815470048],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.006920781022256, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_6d89ff0e58a5e6e6caa584847b08f7a2 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_07cdcd4691a2017693d79d8180c07bd4 = $(`<div id="html_07cdcd4691a2017693d79d8180c07bd4" style="width: 100.0%; height: 100.0%;"><b>#44 I-64 E</b><br>Richmond City — segment, freeway<br>Accidents 2016–19: 117 (severe 0)<br>Expected for similar sites: 11.7<br>EB estimate: 112.5<br>Weighted excess: 100.3<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_6d89ff0e58a5e6e6caa584847b08f7a2.setContent(html_07cdcd4691a2017693d79d8180c07bd4);
+            
+        
+
+        circle_marker_3d9916cbef183087230683323f6d866a.bindPopup(popup_6d89ff0e58a5e6e6caa584847b08f7a2)
+        ;
+
+        
+    
+    
+            circle_marker_3d9916cbef183087230683323f6d866a.bindTooltip(
+                `<div>
+                     #44 I-64 E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_1658011d33b0396fd7bbfc6508eec7f8 = L.marker(
+                [37.54890641136412, -77.43316815470048],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_78ce7da05d88c4e55da49144f9c9c996 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e44\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_1658011d33b0396fd7bbfc6508eec7f8.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1658011d33b0396fd7bbfc6508eec7f8.setIcon(div_icon_78ce7da05d88c4e55da49144f9c9c996);
+            
+    
+            var circle_marker_07647e4a49aec7bd42c874e4ca03369e = L.circleMarker(
+                [38.465545641647864, -77.40755930113097],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.950230563384395, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_9c7000ee61c3f339c620692fe7e4cc0e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0026e8e688fd64b09b9a501077f07503 = $(`<div id="html_0026e8e688fd64b09b9a501077f07503" style="width: 100.0%; height: 100.0%;"><b>#45 I-95 S</b><br>Stafford — segment, freeway<br>Accidents 2016–19: 114 (severe 1)<br>Expected for similar sites: 12.7<br>EB estimate: 110.0<br>Weighted excess: 98.0<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_9c7000ee61c3f339c620692fe7e4cc0e.setContent(html_0026e8e688fd64b09b9a501077f07503);
+            
+        
+
+        circle_marker_07647e4a49aec7bd42c874e4ca03369e.bindPopup(popup_9c7000ee61c3f339c620692fe7e4cc0e)
+        ;
+
+        
+    
+    
+            circle_marker_07647e4a49aec7bd42c874e4ca03369e.bindTooltip(
+                `<div>
+                     #45 I-95 S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_9aeee878683f96ea04088853530f3c42 = L.marker(
+                [38.465545641647864, -77.40755930113097],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_046b8dbebe12d6e9973436014cd45f3d = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e45\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_9aeee878683f96ea04088853530f3c42.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9aeee878683f96ea04088853530f3c42.setIcon(div_icon_046b8dbebe12d6e9973436014cd45f3d);
+            
+    
+            var circle_marker_7b48c4ace63cc1b8d3f0789b32abb7f6 = L.circleMarker(
+                [38.801555490881206, -77.11223874198748],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.88826862392666, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_065c42604693c95405afc81b97a49399 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_06ac7d65fab88804a0bf841ca8c1340e = $(`<div id="html_06ac7d65fab88804a0bf841ca8c1340e" style="width: 100.0%; height: 100.0%;"><b>#46 Capital Beltway E</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 135 (severe 1)<br>Expected for similar sites: 38.9<br>EB estimate: 133.7<br>Weighted excess: 95.6<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_065c42604693c95405afc81b97a49399.setContent(html_06ac7d65fab88804a0bf841ca8c1340e);
+            
+        
+
+        circle_marker_7b48c4ace63cc1b8d3f0789b32abb7f6.bindPopup(popup_065c42604693c95405afc81b97a49399)
+        ;
+
+        
+    
+    
+            circle_marker_7b48c4ace63cc1b8d3f0789b32abb7f6.bindTooltip(
+                `<div>
+                     #46 Capital Beltway E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6768b3c1ac7bd65960e05584c7159318 = L.marker(
+                [38.801555490881206, -77.11223874198748],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_45c40d7d7555c022dc9bd0b73b59752f = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e46\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_6768b3c1ac7bd65960e05584c7159318.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6768b3c1ac7bd65960e05584c7159318.setIcon(div_icon_45c40d7d7555c022dc9bd0b73b59752f);
+            
+    
+            var circle_marker_dcfd4f44ad8902eedb596fcbd20b8230 = L.circleMarker(
+                [38.84676857920353, -77.07917142437822],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.865811124898958, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_39d2761da3e059865d55ca9cd5e1dcde = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9d484c1d44271b552ed4eb09a8c9763c = $(`<div id="html_9d484c1d44271b552ed4eb09a8c9763c" style="width: 100.0%; height: 100.0%;"><b>#47 I-395 N</b><br>Arlington — segment, freeway<br>Accidents 2016–19: 121 (severe 2)<br>Expected for similar sites: 26.4<br>EB estimate: 119.2<br>Weighted excess: 94.7<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_39d2761da3e059865d55ca9cd5e1dcde.setContent(html_9d484c1d44271b552ed4eb09a8c9763c);
+            
+        
+
+        circle_marker_dcfd4f44ad8902eedb596fcbd20b8230.bindPopup(popup_39d2761da3e059865d55ca9cd5e1dcde)
+        ;
+
+        
+    
+    
+            circle_marker_dcfd4f44ad8902eedb596fcbd20b8230.bindTooltip(
+                `<div>
+                     #47 I-395 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0ee07e387214908a5f173f05e72825c9 = L.marker(
+                [38.84676857920353, -77.07917142437822],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_36d12199d3e37e6fd99f05d5c05e4716 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e47\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_0ee07e387214908a5f173f05e72825c9.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0ee07e387214908a5f173f05e72825c9.setIcon(div_icon_36d12199d3e37e6fd99f05d5c05e4716);
+            
+    
+            var circle_marker_b7eb1b3ed29ce37120ecf3d3cfbea604 = L.circleMarker(
+                [38.83374419192949, -77.21812136703551],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.850331786248002, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_b3970b66417d77bb3312d54c8f36e5a7 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_54ba6869661b719012bd39e8f457f6ce = $(`<div id="html_54ba6869661b719012bd39e8f457f6ce" style="width: 100.0%; height: 100.0%;"><b>#48 Capital Beltway S</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 120 (severe 1)<br>Expected for similar sites: 24.7<br>EB estimate: 118.0<br>Weighted excess: 94.1<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_b3970b66417d77bb3312d54c8f36e5a7.setContent(html_54ba6869661b719012bd39e8f457f6ce);
+            
+        
+
+        circle_marker_b7eb1b3ed29ce37120ecf3d3cfbea604.bindPopup(popup_b3970b66417d77bb3312d54c8f36e5a7)
+        ;
+
+        
+    
+    
+            circle_marker_b7eb1b3ed29ce37120ecf3d3cfbea604.bindTooltip(
+                `<div>
+                     #48 Capital Beltway S
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_344d08f6d09589b04208413c36398144 = L.marker(
+                [38.83374419192949, -77.21812136703551],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_8c201b2cd352a758c9196c92b54dbf18 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e48\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_344d08f6d09589b04208413c36398144.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_344d08f6d09589b04208413c36398144.setIcon(div_icon_8c201b2cd352a758c9196c92b54dbf18);
+            
+    
+            var circle_marker_e6b4dacbbb29b54080a9cf61d1ece686 = L.circleMarker(
+                [38.74945019033274, -77.18502189380433],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.843551126860525, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_2d8f99abaa4a45fc6cf72409fa93cd34 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_451d6cff95a3d4efd699c62d06ac448e = $(`<div id="html_451d6cff95a3d4efd699c62d06ac448e" style="width: 100.0%; height: 100.0%;"><b>#49 I-95 N</b><br>Fairfax County — segment, freeway<br>Accidents 2016–19: 121 (severe 0)<br>Expected for similar sites: 24.7<br>EB estimate: 119.0<br>Weighted excess: 93.8<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_2d8f99abaa4a45fc6cf72409fa93cd34.setContent(html_451d6cff95a3d4efd699c62d06ac448e);
+            
+        
+
+        circle_marker_e6b4dacbbb29b54080a9cf61d1ece686.bindPopup(popup_2d8f99abaa4a45fc6cf72409fa93cd34)
+        ;
+
+        
+    
+    
+            circle_marker_e6b4dacbbb29b54080a9cf61d1ece686.bindTooltip(
+                `<div>
+                     #49 I-95 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_658fad721dbf6275c4b45406e925ffdf = L.marker(
+                [38.74945019033274, -77.18502189380433],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_ca19e50e73b4a998be461f2841dc9a61 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e49\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_658fad721dbf6275c4b45406e925ffdf.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_658fad721dbf6275c4b45406e925ffdf.setIcon(div_icon_ca19e50e73b4a998be461f2841dc9a61);
+            
+    
+            var circle_marker_e14f83701cbb68fe02f6f3d7324376e3 = L.circleMarker(
+                [38.58057754690079, -77.32261462526266],
+                {"bubblingMouseEvents": true, "color": "#00798c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00798c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.800694083856856, "stroke": true, "weight": 3}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+        var popup_6bfe8f77cd1570b24738948bde0263b9 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6c0e6c9a703e3b4978d02790c56155f8 = $(`<div id="html_6c0e6c9a703e3b4978d02790c56155f8" style="width: 100.0%; height: 100.0%;"><b>#50 I-95 N</b><br>Prince William — segment, freeway<br>Accidents 2016–19: 112 (severe 1)<br>Expected for similar sites: 17.9<br>EB estimate: 109.3<br>Weighted excess: 92.2<br><i>No traffic volume was available: part of any site's excess may reflect unmeasured traffic.<br>Severity = impact on traffic (delay), not injury; its scale differs by data source.</i></div>`)[0];
+                popup_6bfe8f77cd1570b24738948bde0263b9.setContent(html_6c0e6c9a703e3b4978d02790c56155f8);
+            
+        
+
+        circle_marker_e14f83701cbb68fe02f6f3d7324376e3.bindPopup(popup_6bfe8f77cd1570b24738948bde0263b9)
+        ;
+
+        
+    
+    
+            circle_marker_e14f83701cbb68fe02f6f3d7324376e3.bindTooltip(
+                `<div>
+                     #50 I-95 N
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_a7bf142c17b5bae14d8cdb279e3256c1 = L.marker(
+                [38.58057754690079, -77.32261462526266],
+                {
+}
+            ).addTo(map_c1be3e1e11be6a139f1a722a0340e4c1);
+        
+    
+            var div_icon_b878a740d5ad3882618a28d2f4314626 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:10px;font-weight:bold\u0027\u003e50\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_a7bf142c17b5bae14d8cdb279e3256c1.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a7bf142c17b5bae14d8cdb279e3256c1.setIcon(div_icon_b878a740d5ad3882618a28d2f4314626);
+            
+</script>
+</html>

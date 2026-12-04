@@ -1,0 +1,41 @@
+scenario,comparison,diff_point,diff_ci_low,diff_ci_high,share_reps_first_higher
+All sources,EB weighted excess minus Raw count 2016-19,-113.0,-190.0,229.04999999999995,0.625
+All sources,EB weighted excess minus Raw count 2019,-1472.0,-2072.225,-745.9000000000001,0.0
+All sources,EB weighted excess minus EB expected (N_EB),-58.0,-289.3249999999997,210.02499999999998,0.521
+All sources,"EB weighted excess minus EB weighted excess, 2019 only (post-hoc)",-1638.0,-2128.025,-845.8000000000002,0.0
+All sources,"EB weighted excess minus EB expected, 2019 only (post-hoc)",-1530.0,-2089.325,-851.6000000000004,0.0
+All sources,EB expected (N_EB) minus Raw count 2016-19,-55.0,-55.0,235.0,0.379
+All sources,"EB weighted excess, 2019 only (post-hoc) minus Raw count 2019",166.0,-30.0,354.1999999999998,0.69
+All sources,"EB expected, 2019 only (post-hoc) minus Raw count 2019",58.0,-118.0,292.04999999999995,0.624
+Source1 only,EB weighted excess minus Raw count 2016-19,-33.0,-66.0,156.02499999999998,0.514
+Source1 only,EB weighted excess minus Raw count 2019,-245.0,-587.025,179.07499999999993,0.162
+Source1 only,EB weighted excess minus EB expected (N_EB),-18.0,-95.02499999999998,146.07499999999993,0.483
+Source1 only,"EB weighted excess minus EB weighted excess, 2019 only (post-hoc)",-329.0,-633.025,100.07499999999993,0.087
+Source1 only,"EB weighted excess minus EB expected, 2019 only (post-hoc)",-305.0,-602.0749999999999,105.02499999999998,0.088
+Source1 only,EB expected (N_EB) minus Raw count 2016-19,-15.0,-30.0,92.0,0.313
+Source1 only,"EB weighted excess, 2019 only (post-hoc) minus Raw count 2019",84.0,-4.024999999999977,191.14999999999986,0.789
+Source1 only,"EB expected, 2019 only (post-hoc) minus Raw count 2019",60.0,-87.0,231.04999999999995,0.709
+Source2 only,EB weighted excess minus Raw count 2016-19,-81.0,-198.04999999999995,158.04999999999995,0.564
+Source2 only,EB weighted excess minus Raw count 2019,-1212.0,-1618.025,-793.0,0.0
+Source2 only,EB weighted excess minus EB expected (N_EB),-41.0,-270.025,151.0,0.47
+Source2 only,"EB weighted excess minus EB weighted excess, 2019 only (post-hoc)",-1293.0,-1651.025,-824.8750000000001,0.0
+Source2 only,"EB weighted excess minus EB expected, 2019 only (post-hoc)",-1210.0,-1634.0,-796.95,0.0
+Source2 only,EB expected (N_EB) minus Raw count 2016-19,-40.0,-40.0,169.0,0.395
+Source2 only,"EB weighted excess, 2019 only (post-hoc) minus Raw count 2019",81.0,-59.149999999999864,167.04999999999995,0.517
+Source2 only,"EB expected, 2019 only (post-hoc) minus Raw count 2019",-2.0,-102.07499999999993,153.02499999999998,0.392
+2020 only,EB weighted excess minus Raw count 2016-19,-58.0,-107.0,92.09999999999991,0.567
+2020 only,EB weighted excess minus Raw count 2019,-850.0,-1140.1499999999999,-507.85000000000014,0.0
+2020 only,EB weighted excess minus EB expected (N_EB),-36.0,-172.02499999999998,85.0,0.464
+2020 only,"EB weighted excess minus EB weighted excess, 2019 only (post-hoc)",-911.0,-1160.0749999999998,-529.9000000000001,0.0
+2020 only,"EB weighted excess minus EB expected, 2019 only (post-hoc)",-859.0,-1137.0749999999998,-532.975,0.0
+2020 only,EB expected (N_EB) minus Raw count 2016-19,-22.0,-22.0,120.0,0.375
+2020 only,"EB weighted excess, 2019 only (post-hoc) minus Raw count 2019",61.0,-19.0,132.0999999999999,0.62
+2020 only,"EB expected, 2019 only (post-hoc) minus Raw count 2019",9.0,-80.02499999999998,109.0,0.533
+2021 only,EB weighted excess minus Raw count 2016-19,-55.0,-85.0,141.0999999999999,0.638
+2021 only,EB weighted excess minus Raw count 2019,-622.0,-952.05,-213.85000000000014,0.0
+2021 only,EB weighted excess minus EB expected (N_EB),-22.0,-118.04999999999995,135.02499999999998,0.56
+2021 only,"EB weighted excess minus EB weighted excess, 2019 only (post-hoc)",-727.0,-994.1999999999998,-287.85000000000014,0.0
+2021 only,"EB weighted excess minus EB expected, 2019 only (post-hoc)",-671.0,-972.025,-285.0,0.0
+2021 only,EB expected (N_EB) minus Raw count 2016-19,-33.0,-50.0,118.0,0.368
+2021 only,"EB weighted excess, 2019 only (post-hoc) minus Raw count 2019",105.0,-26.024999999999977,234.0,0.714
+2021 only,"EB expected, 2019 only (post-hoc) minus Raw count 2019",49.0,-51.0,206.04999999999995,0.662

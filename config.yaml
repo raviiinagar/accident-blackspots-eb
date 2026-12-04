@@ -1,0 +1,86 @@
+# Single source of all parameters (constitution Art. 5.1).
+# Values are justified in specs/design.md and docs/ASSUMPTIONS.md (IDs in comments).
+# FROZEN before the first validation run (R9.1 AC3). Any later change: log it in docs/ASSUMPTIONS.md.
+
+project:
+  name: accident-blackspots-va
+  random_seed: 42                      # R9.2
+
+state: VA                              # A01: change this one code to rerun for another state (A31)
+state_profiles:                        # A31: values for a state listed here; any other state uses the 'auto' rules
+  VA:
+    name: Virginia
+    bbox:                              # R0.3 AC1: generous Virginia bounding box (degrees)
+      lat: [36.5, 39.5]
+      lon: [-83.7, -75.2]
+    metric_crs: "EPSG:3968"            # NAD83 / Virginia Lambert (m)
+    traffic_counts: VDOT AADT          # where real traffic volume would come from
+    zoom_label: Northern Virginia      # name of the area the top-50 map zooms on
+state_auto:                            # A31: used for a state with no profile
+  metric_crs: "EPSG:5070"              # NAD83 / Conus Albers (m): scale error ~1%, negligible at 50 m / 500 m
+  bbox_pad_deg: 0.5                    # bbox = 0.05%-99.95% quantiles of the state's records, padded
+  traffic_counts: the state DOT's AADT counts
+
+paths:
+  raw_csv: data/raw/US_Accidents_March23.csv
+  interim_dir: data/interim
+  processed_dir: data/processed
+  figures_dir: outputs/figures
+  maps_dir: outputs/maps
+  site_sheets_dir: outputs/site_sheets
+  tables_dir: outputs/tables
+  deck_path: deck/blackspots.pptx
+
+years:
+  fit: [2016, 2019]                    # inclusive; sites, model, EB, ranking (Art. 4.1)
+  validate: [2020, 2021]               # inclusive; read only in src/validate.py (Art. 4.2)
+  last_fit_year_baseline: 2019         # list (c) "last year" count, A04
+
+ingest:
+  chunksize: 500000
+  columns: [ID, Source, Severity, Start_Time, Start_Lat, Start_Lng, Street, City, County, State,
+            Junction, Traffic_Signal, Stop, Crossing, Roundabout, Give_Way, Railway,
+            Weather_Condition, Sunrise_Sunset]
+  duplicate_keys: [Start_Time, Start_Lat, Start_Lng, Street]   # A09
+
+crs:
+  geographic: "EPSG:4326"
+  metric: auto                         # A31: state_profiles[state].metric_crs, else state_auto.metric_crs
+
+roads:                                 # A12; regex on the upper-case road key, first match wins
+  freeway: '^I-\d|BELTWAY|BLTWY|EXPY|EXPRESSWAY|FREEWAY|FWY|TURNPIKE|TPKE|HENRY SHIRLEY|DULLES (?:ACCESS|TOLL)|VA BEACH NORFOLK|HAMPTON ROADS'
+  arterial: '^(?:US|VA|SR)[- ]?\d|ROUTE|RTE|HWY|HIGHWAY|PIKE|PKWY|PARKWAY|BLVD|BOULEVARD|BYP|BYPASS'
+
+sites:
+  intersection:
+    flags: [Junction, Traffic_Signal, Stop, Crossing, Roundabout, Give_Way]
+    eps_m: 50                          # A24, justified by outputs/figures/eps_choice.png
+    min_samples: 1
+    snap_radius_m: 50                  # A24
+  segment:
+    cell_m: 500                        # A20
+
+severity:
+  severe_level: 4                      # A22: "severe" = Severity 4
+  severe_weight: 3                     # A22: W in weighted_excess
+  sensitivity_weights: [1, 3, 10]
+
+model:
+  test_level: 0.05                     # R2.5 AC2 decision rule
+  min_sites_per_county: 30             # A21 county pooling
+  maxiter: 200
+
+validation:
+  top_n: 50
+  top_flips_pool: 100                  # R3.4
+  bootstrap_resamples: 1000
+  ci_level: 0.95
+  sources: [Source1, Source2]          # R4.5 AC2
+
+report:
+  site_sheets_top_k: 3
+  sheet_radius_m: 500
+  hypotheses:                          # R6.3 rule thresholds (shares of the site's accidents)
+    night_share: 0.35
+    adverse_weather_share: 0.25
+    peak_share: 0.50

@@ -1,0 +1,7 @@
+list,SCT_v_accidents,MCT_overlap,TRDT
+EB weighted excess,3334.0,13,153293.0
+Raw count 2016-19,3447.0,16,47263.0
+Raw count 2019,4806.0,21,11025.0
+EB expected (N_EB),3392.0,17,40520.0
+"EB weighted excess, 2019 only (post-hoc)",4972.0,23,30816.0
+"EB expected, 2019 only (post-hoc)",4864.0,22,7114.0
